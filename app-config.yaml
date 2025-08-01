@@ -1,0 +1,172 @@
+app:
+  title: Equinox Dev Portal
+  baseUrl: http://localhost:3000
+
+organization:
+  name: Equinox Dev Portal
+
+backend:
+  # Used for enabling authentication, secret is shared by all backend plugins
+  # See https://backstage.io/docs/auth/service-to-service-auth for
+  # information on the format
+  # auth:
+  #   keys:
+  #     - secret: ${BACKEND_SECRET}
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+    # Uncomment the following host directive to bind to specific interfaces
+    # host: 127.0.0.1
+  csp:
+    connect-src: ["'self'", 'http:', 'https:']
+    # Content-Security-Policy directives follow the Helmet format: https://helmetjs.github.io/#reference
+    # Default Helmet Content-Security-Policy values can be removed by setting the key to false
+  cors:
+    origin: http://localhost:3000
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+  # This is for local development only, it is not recommended to use this in production
+  # The production database configuration is stored in app-config.production.yaml
+  database:
+    client: better-sqlite3
+    connection: ':memory:'
+  # workingDirectory: /tmp # Use this to configure a working directory for the scaffolder, defaults to the OS temp-dir
+integrations:
+  github:
+    - host: github.com
+      apps:
+        - appId: 1645309
+          clientId: Iv23liFpzwcA75T5wO4A
+          clientSecret: 7f0ef75f46eb97b87db64687d044f06c63b3dc2e 
+          webhookSecret: qjsN3lsuIVeAMKcf34PIdWhNiOaJm2TtVZXQvKM3jsE
+          privateKey: |
+            -----BEGIN RSA PRIVATE KEY-----
+            MIIEpQIBAAKCAQEAuQAY8ZXlLvVCWzs0khEQ5ldJ4Hj17J91IJN/l+tcz4XcEnBa
+            51yacleSAZ1QZ45/rh+MQQneh3nO1S4qizlgS8ilQKEhyxRPluPuWpxIoonvsKGJ
+            s8ij2QoOZ2N9KOpzU4eEwAeLFkC9Atyaocqv/BE+ThmqUnSA+zcfsmT4/ZI2gF+8
+            UShwFT2faHTmha6Q6WXBtAbg7Kk1OsT87wEAxCpXHelc6RP2JrdWcEGzdtf6tG1B
+            rGxWpJO3eF74U519UgFtg15P/tZMXHaVb/Dj1ZRmZGXKWh6HPb7qPKnv0Cuq5/0i
+            emJX9wIxU7v9tSvLgVQZl5+lfWgfGwT7lPYZ1wIDAQABAoIBAQCd+6VReW40AaHf
+            AtpL+mLyMYyXMvTgUvPVE+CcPZQObAOZg3U9qmkCSCIZWtw08w26BprhV6o/CxhE
+            GJ6gMik3zmrAnFmdcQTemFsN6fRlSWH09p3/d9HkIKBYTi+t5zkBFfOZgVeXc0V1
+            0ioDDHHo0ljgnS5EJ9WVsmdREsVG1EeyrUEUvDzLC6KhaLer/beBD+iCxwbTgdDL
+            o2Jv8WnVqUxugl2uHc/0TMJRmyDDP5xtvOVh3ONqtJYZ7bKmc4urY76vDHvLCGWT
+            8aKMHfC6C0QXL8mHI/AgqbFzFUtxp8uCQ4rOxvbjcgRS9bWUw4q9l7oThuXfyGzd
+            aTv/s/axAoGBAORptW/EgujjH8Lwz8eOsHckCTNVOGIFccgLt0Xn78CIduod159W
+            hlkL5pvuTDQR+JIQp82SED4HqZ3XfWWP9FqXcX1fa6S60tgi8w06Wle7FEaP3M3f
+            4VAeFNikBbfXks5PvJ/GO7t9X68fTKyQFxQB1QLxzPU/Ojdcwa1+ZU/FAoGBAM9Y
+            HiV+sHG++1+IKS63E08aRUjW2qyPevVsqHzIYhZYy/rNMPtCDKqgJnJCz12Ituar
+            1Ypbintc3c0Lc7Bni2AVN2+cWp5Zr2n1ZfinUaM4vGvANThZf9i37mp/OUoiruwe
+            i74Ak+P6LMwL3ImR8R9h2CP/qkOs8mkAeolknGDrAoGBAMwG0Jahhf3YwwoyaKbs
+            ghwqCD3eJZsJGfWC4ZaD8ticDPxa47vkYeUwiDFIzrDETLDMR9eMXQ3LcmsXjV8n
+            EzHIjQtcLJ7ccnG15j0unnw3E4lj/+u1y2DxPdW1zZXF7dBz0R02ySxUdR/MaYTK
+            wJKSgF889cMrUykYpbf/ayexAoGBAMHyFNDRvk3HbO6hOJRf3wng8un9PzKmS0eC
+            Sd/euBFbIgIJKUX9NEft4ciDQeCl3x/Jn8b5dYGLDlWb3q0lTbOkZORbhlAUaAZe
+            6vE54R0iFu1bLuz0mqem9LZdJsN3ydNHh0NE2xEmk/yRI8ry3m6SYVDa9vKytVUO
+            g5A8siHdAoGAKvZwi2YaIcXo0D4uzjVrWYAcsPnz8oTF7OhcMjKkr+9OVCJ0ias3
+            A6LDcpYUD34AAVHLzZahbb3YEkaLAeZmdHjVzggzGHVJcss7ywQLtI1MHtLK41/2
+            XFagn314BwCazsC4OYj8yzvxXjpY+nAivf7L2r748WGNNeyhspdGnY8=
+            -----END RSA PRIVATE KEY-----
+
+# Proxy configuration for health endpoints
+proxy:
+  '/aws-lambda-service':
+    target: 'https://5x2yx164z5.execute-api.us-east-1.amazonaws.com/dev'
+    changeOrigin: true
+    pathRewrite:
+      '^/api/proxy/aws-lambda-service/health': '/hello'
+
+# Dynamic proxy configuration - auto-configures from entity metadata
+# Health endpoints are auto-configured from entity metadata annotations
+# No manual proxy endpoints needed for new services - they're created automatically!
+# The dynamic-health-proxy backend module handles all health endpoint routing
+
+# Reference documentation http://backstage.io/docs/features/techdocs/configuration
+# Note: After experimenting with basic setup, use CI/CD to generate docs
+# and an external cloud storage when deploying TechDocs for production use-case.
+# https://backstage.io/docs/features/techdocs/how-to-guides#how-to-migrate-from-techdocs-basic-to-recommended-deployment-approach
+techdocs:
+  builder: 'local' # Alternatives - 'external'
+  generator:
+    runIn: 'docker' # Alternatives - 'local'
+  publisher:
+    type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
+
+auth:
+  # see https://backstage.io/docs/auth/ to learn about auth providers
+  providers:
+    # See https://backstage.io/docs/auth/guest/provider
+    guest: {}
+    github:
+      development:
+        clientId: Iv23liejlpEVNb9gqaGh
+        clientSecret: 51c3efed7d234a641e657333b7e8fc5491f6e1cc
+
+scaffolder:
+  # see https://backstage.io/docs/features/software-templates/configuration for software template options
+
+catalog:
+  import:
+    entityFilename: catalog-info.yaml
+    pullRequestBranchName: backstage-integration
+  rules:
+    - allow: [Component, System, API, Resource, Location, Template]
+  locations:
+    # Local example data, file locations are relative to the backend process, typically `packages/backend`
+    - type: file
+      target: ../../services/entities.yaml
+
+    # AWS Lambda service
+    - type: file
+      target: ../../aws-lambda-service.yaml
+
+    # Templates
+    - type: file
+      target: ../../examples/test-template.yaml
+    
+    - type: file
+      target: ../../examples/simple-microservice-template.yaml
+    
+    - type: file
+      target: ../../examples/microservice-development.yaml
+    
+    - type: file
+      target: ../../examples/microservice-staging.yaml
+    
+    - type: file
+      target: ../../examples/microservice-production.yaml
+
+    # Existing multi-environment template
+    - type: file
+      target: ../../examples/microservice-scaffolding-template.yaml
+
+    # Test template for local development
+    - type: file
+      target: ../../test-template-local.yaml
+
+    # Local example organizational data
+    - type: file
+      target: ../../examples/org.yaml
+      rules:
+        - allow: [User, Group]
+
+    ## Uncomment these lines to add more example data
+    # - type: url
+    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml
+
+    ## Uncomment these lines to add an example org
+    # - type: url
+    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/acme-corp.yaml
+    #   rules:
+    #     - allow: [User, Group]
+  # Experimental: Always use the search method in UrlReaderProcessor.
+  # New adopters are encouraged to enable it as this behavior will be the default in a future release.
+  useUrlReadersSearch: true
+
+kubernetes:
+  # see https://backstage.io/docs/features/kubernetes/configuration for kubernetes configuration options
+
+# see https://backstage.io/docs/permissions/getting-started for more on the permission framework
+permission:
+  # setting this to `false` will disable permissions
+  enabled: false

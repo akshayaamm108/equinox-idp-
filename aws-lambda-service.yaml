@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aws-lambda-service
+  description: Simple AWS Lambda service with health monitoring
+  tags:
+    - lambda
+    - aws
+  annotations:
+    # Backend proxy endpoint (frontend calls this)
+    backstage.io/health-endpoint: '/api/proxy/aws-lambda-service/health'
+    
+    # Backend target URL (backend proxies to this)
+    backstage.io/health-target-url: 'https://5x2yx164z5.execute-api.us-east-1.amazonaws.com/dev/hello'
+    
+    # Display configuration
+    backstage.io/service-name: AWS Lambda Service
+    backstage.io/health-title: Lambda Health Check
+    backstage.io/health-refresh-interval: "30000"
+spec:
+  type: service
+  lifecycle: production
+  owner: platform-team

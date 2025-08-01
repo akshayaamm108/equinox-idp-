@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: equinox-idp
+  description: An example of a Backstage application.
+  annotations:
+    github.com/project-slug: Infosys-Equinox/ecommuser
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: service
+  owner: john@example.com
+  lifecycle: experimental
